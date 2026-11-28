@@ -101,6 +101,8 @@ This document was first written on 2026-09-08 against PRD v1.1. This revision br
 
 **Revision 2026-11-16, later (PRD v1.17):** the Staffing section's day tabs, Reset and Apply to the whole week, with their confirmations and audit entries, add **+2 md** to S-3.1 (5 → 7). The Ca 1–Ca 5 labels are wording only. **Phase 1 goes from 267 md to 269 md.**
 
+**Revision 2026-11-20 (PRD v1.20):** a position chip gives the position at once to the selected periods, and *Apply to the selected shifts* is removed. S-4.12 loses an action and is not re-estimated. **Phase 1 stays at 270 md.**
+
 **Revision 2026-11-18 (PRD v1.18):** several selected periods in the side panel, with positions kept for unticked periods until Save and *Apply to the placed shifts*, add **+1 md** to S-4.12 (12 → 13). **Phase 1 goes from 269 md to 270 md.**
 
 ---

@@ -3,6 +3,11 @@
 Each entry matches a commit that applies a patch from a chat session with
 Claude. For the details of each change, see the commit or the chat history.
 
+## v1.20 — 2026-11-20
+- Following the client's feedback that the side panel took too many clicks, and Tony's decision of 2026-11-20 (option b of H1, round 6)
+- **A position chip gives the position at once** to every selected period, ticked or not; selecting it again clears it. *Apply to the selected shifts (N)* is removed; *Apply to the placed shifts (N)* stays for every ticked period, and with no period selected a chip only chooses the position for it. The chips follow the selected periods whenever the selection changes. A calendar marker still selects only its own period. Amended FR-O43. ADR 0031 amended
+- §5 (new resolved block) and §5.3 updated accordingly. CONTEXT.md: *selected periods*. Backlog not re-estimated: S-4.12 loses an action and keeps its 13 md
+
 ## v1.19 — 2026-11-18
 - Following the client's Try-out report that placed markers without a position stayed among the registered ones, and Tony's decision of 2026-11-18
 - **Placed markers first:** markers with a position, grouped by position as before, then markers placed without a position, A–Z, then markers registered and not placed in the earlier order (warnings first, inherited place down the day). Amended FR-O49
