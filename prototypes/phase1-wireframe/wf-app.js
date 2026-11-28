@@ -69,9 +69,10 @@ const badge = (tone, text, icon) =>
 // label chuyển cú bấm sang nút. attrs vẫn viết onchange như trước, ở đây đổi thành onclick; mọi handler là "đảo trạng thái".
 // (12/11/2026: checkbox mất trên link artifact là do trình chặn quảng cáo của trình duyệt ẩn đi, không phải lỗi trang.)
 function cb({ checked = false, indet = false, disabled = false, attrs = "", small = true } = {}) {
-  const px = small ? 16 : 20, icon = small ? "size-3" : "size-3.5", on = checked || indet;
+  // 29/11/2026 (Tony): tăng 5px so với 16/20 cho dễ bấm; các hàng chứa ô chọn đều cao từ 36px nên không đổi bố cục
+  const px = small ? 21 : 25, icon = small ? "size-3.5" : "size-4", on = checked || indet;
   return `<button type="button" role="checkbox" aria-checked="${indet ? "mixed" : checked}" ${disabled ? "disabled" : ""} ${attrs.replace(/onchange=/g, "onclick=")}
-    class="${cx("relative inline-flex shrink-0 cursor-pointer items-center justify-center border-[1.5px] p-0 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50", small ? "rounded" : "rounded-md", on ? "border-primary bg-primary text-primary-foreground" : "border-foreground/30 bg-surface")}" style="width:${px}px;height:${px}px">${on ? `<i data-lucide="${checked ? "check" : "minus"}" class="pointer-events-none ${icon} stroke-[3]"></i>` : ""}</button>`;
+    class="${cx("relative inline-flex shrink-0 cursor-pointer items-center justify-center border-[1.5px] p-0 outline-hidden transition-colors focus-visible:ring-2 focus-visible:ring-focus disabled:cursor-not-allowed disabled:opacity-50", small ? "rounded-[5px]" : "rounded-md", on ? "border-primary bg-primary text-primary-foreground" : "border-foreground/30 bg-surface")}" style="width:${px}px;height:${px}px">${on ? `<i data-lucide="${checked ? "check" : "minus"}" class="pointer-events-none ${icon} stroke-[3]"></i>` : ""}</button>`;
 }
 const segmented = (items, current, onclick, label) =>
   `<div role="tablist" aria-label="${esc(label)}" class="inline-flex w-fit max-w-[100%] shrink-0 gap-1 rounded-xl bg-foreground/5 p-1 shadow-(--shadow-segment-track)">${items
@@ -773,17 +774,18 @@ function panelBody(mobile) {
   const shiftsBody = `${ro ? "" : `<p class="px-2 pb-1 text-xs text-muted">${L("Ô tick: ca người này làm sau khi Lưu. Bấm vào dòng để chọn ca muốn gán vị trí (nền xanh), bấm lại để bỏ chọn; chọn được nhiều ca.", "Ticked: the shifts they work after Save. Select rows to choose the shifts that get a position (blue); select again to clear. Several at once is fine.")}</p>`}<div class="flex flex-col gap-0.5">${PERIODS.map(periodRow).join("")}</div>
     ${!ro && nothing ? `<p class="px-2 pt-1.5 text-xs text-muted">${L("Không tick ca nào: Lưu là bỏ khỏi mọi ca trong ngày.", "Nothing ticked: Save takes them off every shift this day.")}</p>` : ""}
     ${!ro && cuSel.length ? `<div class="mt-3 space-y-1.5 px-2"><p class="text-xs text-muted">${L("Xếp theo", "Place by")} · <span class="tabular-nums">${cuSel.map((p) => `${PERIODS[p].code} ${cu[p].from}–${cu[p].to}`).join(", ")}</span></p>${segmented([["reg", L("Giờ đăng ký", "Their times")], ["std", L("Giờ ca gốc", "Standard times")]], ui.saveAs, "setSaveAs", L("Xếp theo", "Place by"))}${ui.saveAs === "reg" && cuSel.some((p) => hm(cu[p].from) > hm(PERIODS[p].from)) ? `<p class="text-xs text-pretty text-muted">${L("Giờ vào trễ hơn ca là vào trễ đã thống nhất: không có 10 phút ân hạn, trễ từ phút 1 là tính trễ và trừ gấp đôi.", "A start later than the period is an agreed late start: no 10-minute grace, late and 2× deduction from minute 1.")}</p>` : ""}</div>` : ""}`;
-  // Chip vị trí chỉ để chọn vị trí; hai nút gán: cho mọi ca đang tick (đã giao) hoặc mọi ca đang chọn (nền xanh).
-  // Không nút nào đổi ô tick hay ca đang chọn; nút khoá khi số là 0 hoặc chưa chọn vị trí (PRD v1.18, Tony 18/11)
+  // Bấm chip vị trí là gán ngay cho mọi ca đang chọn (nền xanh), tick hay chưa (PRD v1.20, Tony 20/11, H1 b: khách thấy
+  // phải bấm quá nhiều). Chỉ còn một nút: Áp dụng cho ca đã giao (mọi ca đang tick), khoá khi số là 0 hoặc chưa chọn vị trí.
+  // Không chip hay nút nào đổi ô tick hay ca đang chọn
   const hlList = [...P.hl].sort((x, y) => x - y), hlOff = hlList.filter((q) => !sel.has(q));
   const pickOk = ui.posPick.length > 0 && !missingSub().length;
   const posKey = (q) => JSON.stringify(P.posOf[q] ? [P.posOf[q].pos, P.posOf[q].sub] : [[], []]);
   const mixed = hlList.length > 1 && new Set(hlList.map(posKey)).size > 1;
   const actBtn = (fn, n, label, none) => btn("outline", label, { attrs: `onclick="${fn}()" ${n && pickOk ? "" : `disabled title="${esc(!n ? none : L("Chọn vị trí trước", "Choose a position first"))}"`}`, extra: "h-8 min-h-8 rounded-lg px-3 text-xs whitespace-nowrap" });
-  const actRow = ro ? "" : `<div class="flex flex-wrap gap-2 pt-1">${actBtn("applyAllPos", sel.size, L(`Áp dụng cho ca đã giao (${sel.size})`, `Apply to the placed shifts (${sel.size})`), L("Chưa tick ca nào", "Nothing ticked"))}${actBtn("applySelPos", hlList.length, L(`Áp dụng cho ca đang chọn (${hlList.length})`, `Apply to the selected shifts (${hlList.length})`), L("Chưa chọn ca nào", "No shift selected"))}</div>`;
-  const tgtLine = ro ? "" : `<p class="text-xs text-pretty text-muted">${L("Chọn vị trí rồi bấm một nút bên dưới để gán.", "Choose a position, then use a button below to give it.")}</p><p class="text-xs text-muted">${hlList.length
-    ? `${L("Ca đang chọn", "Selected shifts")}: <span class="font-medium text-foreground">${hlList.map((q) => PERIODS[q].code).join(", ")}</span>${mixed ? L(" · đang có vị trí khác nhau", " · different positions now") : ""}`
-    : L("Chưa chọn ca nào: bấm vào một dòng ở mục Ca trong ngày để chọn.", "No shift selected: select a row under Shifts this day.")}</p>${hlOff.length ? `<p class="text-xs text-pretty text-muted">${L(`${hlOff.map((q) => PERIODS[q].code).join(", ")} chưa giao: chỉ được xếp với vị trí gán cho nó nếu tick trước khi Lưu.`, `${hlOff.map((q) => PERIODS[q].code).join(", ")} not placed: placed with the position given only if ticked before Save.`)}</p>` : ""}`;
+  const actRow = ro ? "" : `<div class="flex flex-wrap gap-2 pt-1">${actBtn("applyAllPos", sel.size, L(`Áp dụng cho ca đã giao (${sel.size})`, `Apply to the placed shifts (${sel.size})`), L("Chưa tick ca nào", "Nothing ticked"))}</div>`;
+  const tgtLine = ro ? "" : `<p class="text-xs text-pretty text-muted">${hlList.length
+    ? `${L("Bấm vị trí là gán ngay cho ca đang chọn", "A position goes straight to the selected shifts")}: <span class="font-medium text-foreground">${hlList.map((q) => PERIODS[q].code).join(", ")}</span>${mixed ? L(" · đang có vị trí khác nhau", " · different positions now") : ""}`
+    : L("Chưa chọn ca nào: vị trí bấm chỉ được chọn, để dùng nút bên dưới. Bấm vào một dòng ở mục Ca trong ngày để chọn ca.", "No shift selected: a position is only chosen, for the button below. Select a row under Shifts this day to choose a shift.")}</p>${hlOff.length ? `<p class="text-xs text-pretty text-muted">${L(`${hlOff.map((q) => PERIODS[q].code).join(", ")} chưa giao: chỉ được xếp với vị trí gán cho nó nếu tick trước khi Lưu.`, `${hlOff.map((q) => PERIODS[q].code).join(", ")} not placed: placed with the position given only if ticked before Save.`)}</p>` : ""}`;
   const posBody = `<div class="space-y-2.5">${tgtLine}<div role="radiogroup" aria-label="${L("Vị trí", "Position")}" class="flex flex-wrap gap-1.5">${posChips}</div>${subRows}${actRow}
         ${missingSub().length ? `<p class="text-xs text-muted">${L(`${POS[missingSub()[0]].vi}: chọn ${POS[missingSub()[0]].subs.map((x) => x[1]).join(" hoặc ")}.`, `${POS[missingSub()[0]].en}: choose ${POS[missingSub()[0]].subs.map((x) => x[2]).join(" or ")}.`)}</p>` : ""}
         ${![...sel].some((q) => !panelEff(q)?.pos.length) ? "" : pub ? `<p class="flex items-center gap-1.5 text-xs font-medium text-warn">${ic("triangle-alert", "size-3.5")}${L("Ca đã công bố phải có vị trí.", "A published shift needs a position.")}</p>` : `<p class="text-xs text-muted">${L("Có ca đã giao chưa có vị trí: Lưu là xếp vào ca, chưa có vị trí.", "A placed shift has no position: Save places them without one.")}</p>`}</div>`;
@@ -1537,8 +1539,8 @@ function openDialog(id, arg) { if (id === "anomaly") ui.anPick = 0; ui.dialog = 
 // Ô tick là ngày làm của người đó sau khi Lưu. Mở panel tick sẵn mọi ca đã xếp trong ngày; mở từ ca chưa xếp thì tick
 // thêm ca đó như một gợi ý (chưa tính là thay đổi). Lưu chỉ ghi phần chênh lệch, ca không đụng tới giữ nguyên vị trí và giờ.
 // Các ca đang chọn (hl, nền xanh) tách khỏi ô tick (PRD v1.18, Tony 18/11): bấm dòng bật/tắt chọn, chọn được nhiều ca,
-// kể cả ca chưa tick; vị trí bấm trong panel áp ngay cho các ca đang chọn. ctx là ca của chip vừa bấm trên lịch,
-// dùng cho màu tô ô trên lịch.
+// kể cả ca chưa tick; chip vị trí bấm trong panel gán ngay cho các ca đang chọn (PRD v1.20). ctx là ca của chip vừa
+// bấm trên lịch, dùng cho màu tô ô trên lịch.
 function initPanel(sid, d, p) {
   const day = W().asg[sid][d], held = PERIODS.filter((q) => day[q.i]).map((q) => q.i);
   const sel = new Set(held), posOf = {};
@@ -1556,17 +1558,18 @@ function panelFresh() {
   const day = W().asg[P.sid]?.[P.d];
   if (day && JSON.stringify(day) !== P.live) { initPanel(P.sid, P.d, null); ui.panel.ctx = P.ctx; ui.panel.hl = new Set(P.hl); if (P.added && day[P.added.p]) ui.panel.added = P.added; syncPick(); }
 }
-// Ca nhận vị trí khi bấm "Áp dụng cho ca đang chọn": mọi ca đang chọn (nền xanh), tick hay chưa tick
+// Ca nhận vị trí khi bấm chip vị trí: mọi ca đang chọn (nền xanh), tick hay chưa tick
 function panelTarget() { return [...ui.panel.hl].sort((x, y) => x - y); }
-// Lúc mở panel hay bấm chip trên lịch, ô chọn vị trí hiện vị trí của ca đó; sau đó chỉ đổi khi bấm chip vị trí
+// Chip vị trí hiện vị trí của các ca đang chọn (khác nhau thì không chip nào sáng), như ô định dạng của bảng tính:
+// lúc mở panel, bấm chip trên lịch hay chọn/bỏ chọn dòng. Không còn ca nào đang chọn thì giữ vị trí đang hiện cho nút
 function syncPick() {
   const t = panelTarget(); ui.posMixed = false; if (!t.length) return;
   const vs = t.map((p) => ui.panel.posOf[p] || { pos: [], sub: [] }), k = (v) => JSON.stringify([v.pos, v.sub]);
   if (vs.every((v) => k(v) === k(vs[0]))) { ui.posPick = vs[0].pos.slice(); ui.subPick = vs[0].sub.slice(); }
   else { ui.posPick = []; ui.subPick = []; ui.posMixed = true; }
 }
-// Áp dụng cho ca đang chọn: vị trí đang chọn cho mọi ca nền xanh, tick hay chưa; không đổi ô tick hay ca đang chọn
-function applySelPos() { const t = panelTarget(); if (!t.length || !ui.posPick.length || missingSub().length) return; for (const p of t) ui.panel.posOf[p] = { pos: ui.posPick.slice(), sub: ui.subPick.slice() }; panelEdited(); }
+// Ghi vị trí đang hiện cho mọi ca đang chọn; không đổi ô tick hay ca đang chọn
+function writePick() { for (const p of panelTarget()) ui.panel.posOf[p] = { pos: ui.posPick.slice(), sub: ui.subPick.slice() }; }
 // Một ca sau khi Lưu (null = không có ca)
 function panelEff(p) {
   const P = ui.panel; if (!P.sel.has(p)) return null;
@@ -1621,7 +1624,7 @@ function panelDay(dir) {
   if (days[i] != null) { const sid = ui.panel.sid; leavePanel(() => openPanel(sid, days[i], null)); }
 }
 // Bấm dòng trong panel: bật/tắt chọn ca đó, không đổi ô tick; các ca khác giữ nguyên
-function panelCtx(p) { const H = ui.panel.hl; H.has(p) ? H.delete(p) : H.add(p); ui.panelMsg = ""; render(); }
+function panelCtx(p) { const H = ui.panel.hl; H.has(p) ? H.delete(p) : H.add(p); ui.panelMsg = ""; syncPick(); render(); }
 // Bấm chip trên lịch: chỉ chọn ca đó
 function panelOnly(p) { ui.panel.ctx = p; ui.panel.hl = new Set([p]); ui.panelMsg = ""; syncPick(); render(); }
 function togglePeriod(p) {
@@ -1640,14 +1643,16 @@ function quickSel(k) {
 }
 // Áp dụng cho ca đã giao: vị trí đang hiện cho mọi ca đang tick; không đổi ô tick hay ca đang chọn
 function applyAllPos() { if (!ui.panel.sel.size || !ui.posPick.length || missingSub().length) return; for (const p of ui.panel.sel) ui.panel.posOf[p] = { pos: ui.posPick.slice(), sub: ui.subPick.slice() }; panelEdited(); }
-// Một ca chỉ một vị trí (góp ý 17/10): chọn vị trí khác là thay, bấm lại vị trí đang chọn là bỏ
-function pickPos(id) { ui.posPick = ui.posPick[0] === id ? [] : [id]; ui.subPick = ui.subPick.filter((s) => ui.posPick.some((p) => POS[p].subs.some((x) => x[0] === s))); ui.panelMsg = ""; render(); }
+// Một ca chỉ một vị trí (góp ý 17/10): chọn vị trí khác là thay, bấm lại vị trí đang chọn là bỏ.
+// Có ca đang chọn thì gán ngay cho các ca đó (PRD v1.20); không có thì chỉ chọn, để dùng nút Áp dụng cho ca đã giao
+function pickPos(id) { ui.posPick = ui.posPick[0] === id ? [] : [id]; ui.subPick = ui.subPick.filter((s) => ui.posPick.some((p) => POS[p].subs.some((x) => x[0] === s))); ui.posMixed = false; pickDone(); }
+function pickDone() { ui.panelMsg = ""; if (panelTarget().length) { writePick(); panelEdited(); } else render(); }
 function pickSub(id) {
   const i = ui.subPick.indexOf(id); const parent = POSITIONS.find((p) => p.subs.some((x) => x[0] === id));
   if (i >= 0) ui.subPick.splice(i, 1);
   // Vị trí con bắt buộc (Phụ trách: Trong / Ngoài) chọn đúng một: chọn cái này thì bỏ cái kia
   else { if (parent?.subRequired) ui.subPick = ui.subPick.filter((s) => !parent.subs.some((x) => x[0] === s)); ui.subPick.push(id); }
-  ui.panelMsg = ""; render();
+  pickDone();
 }
 // Vị trí đã chọn mà thiếu vị trí con bắt buộc
 const lacksSub = (pos, sub) => pos.filter((pid) => POS[pid].subRequired && !sub.some((s) => POS[pid].subs.some((x) => x[0] === s)));

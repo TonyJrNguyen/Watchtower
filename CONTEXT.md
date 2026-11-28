@@ -151,7 +151,7 @@ The panel for one staff member and one day, opened from a marker. Its ticked per
 _Avoid_: Selected periods (for periods an action is applied to)
 
 **Selected periods** (Ca đang chọn):
-The periods highlighted in the side panel: the one whose marker opened it, plus any whose rows were selected there, ticked or not. *Apply to the selected shifts* gives them the position chosen; other periods keep theirs. Selecting is separate from ticking.
+The periods highlighted in the side panel: the one whose marker opened it, plus any whose rows were selected there, ticked or not. A position chip selected in the panel gives them that position at once; other periods keep theirs. Selecting is separate from ticking.
 _Avoid_: Context period (before v1.18)
 
 **Selection tint**:
