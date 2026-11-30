@@ -4,6 +4,8 @@
 **Roadmap type:** Phase-based with Now / Next / Later framing. This is a plan, not a contract — each phase is re-forecast at its gate.
 **Revised 2026-10-17** against PRD v1.10, the approved Phase 1 prototype, the Phase 1 wireframe (approved 2026-10-17) and the decisions listed in the backlog §0. Earlier revisions: 2026-10-11 (PRD v1.9), 2026-09-29 (PRD v1.6) and the first version, 2026-09-08 (PRD v1.1).
 
+> **Superseded for the Phase 1 build (2026-11-30):** the sprint plan in §4 and the team in §7 predate PRD v1.11–v1.20 and assume two paid full-time developers. The Phase 1 build order, priorities and milestones are in **`03-phase1-build-roadmap.md`** (PRD v1.21, 270 story md + 20 enabler md). The rest of this document (strategic frame, Phase 2–3, risks, rollout, metrics) still applies.
+
 ---
 
 ## 1. Strategic frame
