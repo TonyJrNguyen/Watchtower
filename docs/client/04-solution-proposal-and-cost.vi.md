@@ -376,24 +376,25 @@ Sau thời gian bảo hành, việc hỗ trợ được thực hiện theo hợp
 
 ## 9. SỞ HỮU TRÍ TUỆ, MÃ NGUỒN VÀ DỮ LIỆU
 
-> **Bản nháp ngày 08/11/2026, đang chờ luật sư xem xét.** Chưa thống nhất với Quý khách; câu chữ chính thức sẽ ghi trong hợp đồng.
+> **Bản nháp ngày 30/11/2026, đang chờ luật sư xem xét.** Thay cho bản nháp ngày 08/11. Chưa thống nhất với Quý khách; câu chữ chính thức sẽ ghi trong hợp đồng.
 
-**9.1 Quyền sở hữu.** Chúng tôi giữ quyền sở hữu mã nguồn, thiết kế, tài liệu kỹ thuật của hệ thống và các thành phần dùng lại được bên trong, kể cả những thành phần chúng tôi đã làm trước hoặc ngoài dự án này. Việc thanh toán chi phí xây dựng không chuyển giao quyền sở hữu này.
+**9.1 Quyền sở hữu.** Watchtower là sản phẩm của chúng tôi. Chúng tôi giữ quyền sở hữu mã nguồn, thiết kế, tài liệu kỹ thuật và mọi thành phần bên trong, kể cả những thành phần chúng tôi đã làm trước hoặc ngoài dự án này và các tính năng làm theo yêu cầu của Quý khách (mục 9.4). Việc thanh toán chi phí xây dựng hay phí dịch vụ không chuyển giao quyền sở hữu này.
 
-**9.2 Quyền sử dụng của Quý khách.** Khi thanh toán đủ từng giai đoạn, Quý khách có **quyền sử dụng vĩnh viễn, không độc quyền** đối với những gì giai đoạn đó bàn giao, để vận hành chính doanh nghiệp của mình:
-- không giới hạn số người dùng, số tài khoản nhân viên hay số thiết bị, và không có phí bản quyền hằng năm;
-- quyền sử dụng vẫn còn nếu Quý khách ngừng hợp đồng bảo trì, miễn là hệ thống tiếp tục chạy trên hạ tầng do Quý khách hoặc chúng tôi cung cấp;
+**9.2 Quyền sử dụng của Quý khách.** Trong thời gian dịch vụ tại mục 6.2 còn hiệu lực, Quý khách được dùng hệ thống để vận hành chính doanh nghiệp của mình:
+- không giới hạn số người dùng, số tài khoản nhân viên hay số thiết bị;
 - Quý khách không bán lại hệ thống, không cấp quyền sử dụng cho bên khác, và không cung cấp hệ thống cho doanh nghiệp khác.
 
-**9.3 Dữ liệu của Quý khách.** Mọi dữ liệu nhập vào hệ thống — hồ sơ nhân viên, đăng ký ca, lịch làm, mức lương, ghi nhận đi trễ và nhật ký thao tác — thuộc về Quý khách, bất kể ai sở hữu mã nguồn. Chúng tôi chỉ dùng dữ liệu này để vận hành và hỗ trợ hệ thống, và dữ liệu được lưu trên máy chủ đặt tại Việt Nam. Bất cứ lúc nào, kể cả khi hợp đồng kết thúc, Quý khách có thể yêu cầu xuất toàn bộ dữ liệu ở định dạng thông dụng (CSV hoặc Excel), bàn giao trong vòng 10 ngày làm việc.
+Dịch vụ có thời hạn tối thiểu 12 tháng, sau đó gia hạn theo từng năm.
 
-**9.4 Bàn giao mã nguồn.** Chúng tôi bàn giao mã nguồn cho Quý khách nếu:
-- (a) chúng tôi ngừng cung cấp dịch vụ bảo trì cho hệ thống, hoặc ngừng hoạt động; hoặc
-- (b) chúng tôi không thực hiện việc bảo trì đã thỏa thuận tại mục 6.2 và không khắc phục trong vòng 30 ngày kể từ khi nhận thông báo bằng văn bản của Quý khách.
+**9.3 Dữ liệu của Quý khách.** Mọi dữ liệu nhập vào hệ thống (hồ sơ nhân viên, đăng ký ca, lịch làm, mức lương, ghi nhận đi trễ và nhật ký thao tác) thuộc về Quý khách. Chúng tôi chỉ dùng dữ liệu này để vận hành và hỗ trợ hệ thống. Dữ liệu được lưu trên máy chủ đặt tại Việt Nam và tách riêng khỏi dữ liệu của mọi cửa hàng khác. Bất cứ lúc nào Quý khách cũng có thể yêu cầu xuất toàn bộ dữ liệu ở định dạng thông dụng (CSV hoặc Excel), bàn giao trong vòng 10 ngày làm việc.
 
-Nội dung bàn giao gồm mã nguồn ở phiên bản mới nhất đang chạy, hướng dẫn biên dịch và triển khai, cấu trúc cơ sở dữ liệu và các script chuyển đổi dữ liệu, trong vòng 15 ngày làm việc kể từ khi phát sinh điều kiện trên. Từ đó Quý khách, hoặc một đơn vị do Quý khách chọn, được quyền sửa đổi và bảo trì mã nguồn để tiếp tục vận hành doanh nghiệp của mình. Các giới hạn về bán lại ở mục 9.2 vẫn áp dụng, và chúng tôi vẫn giữ quyền sở hữu.
+**9.4 Tính năng làm theo yêu cầu của Quý khách.** Tính năng chúng tôi làm theo yêu cầu của Quý khách trở thành một phần của sản phẩm. Quý khách trả chi phí phát triển, và chúng tôi có thể cung cấp tính năng đó cho khách hàng khác. Dữ liệu và cài đặt của Quý khách không bao giờ được chia sẻ. Chúng tôi chỉ làm tính năng theo cách này khi các cửa hàng khác cũng dùng được; việc chỉ riêng cửa hàng của Quý khách cần sẽ được báo giá riêng hoặc từ chối.
 
-**9.5 Thành phần của bên thứ ba.** Hệ thống dùng các thành phần mã nguồn mở có giấy phép dễ dãi (ví dụ MIT, BSD, Apache-2.0), cho phép dùng thương mại mà không phải công khai mã nguồn của chúng tôi. Mỗi thành phần giữ giấy phép riêng của nó. Hợp đồng có phụ lục liệt kê các thành phần này.
+**9.5 Khi Quý khách ngừng dịch vụ.** Quý khách có thể ngừng dịch vụ khi hết thời hạn tối thiểu hoặc khi hết một năm gia hạn. Khi đó việc sử dụng hệ thống chấm dứt. Trong 30 ngày sau đó Quý khách vẫn được xem dữ liệu (không sửa được), và chúng tôi bàn giao bản xuất toàn bộ dữ liệu.
+
+**9.6 Khi chúng tôi ngừng dịch vụ.** Nếu chúng tôi ngừng cung cấp dịch vụ hoàn toàn, chúng tôi bàn giao cho Quý khách một bản mã nguồn ở phiên bản mới nhất đang chạy, hướng dẫn biên dịch và triển khai, cấu trúc cơ sở dữ liệu và các script chuyển đổi dữ liệu, trong vòng 15 ngày làm việc. Từ đó Quý khách có quyền sử dụng vĩnh viễn bản mã nguồn này, và được nhờ một đơn vị do Quý khách chọn sửa đổi và bảo trì, để vận hành chính doanh nghiệp của mình. Đây là quyền sử dụng, không phải quyền sở hữu, và các giới hạn về bán lại và cung cấp cho bên khác ở mục 9.2 vẫn áp dụng.
+
+**9.7 Thành phần của bên thứ ba.** Hệ thống dùng các thành phần mã nguồn mở có giấy phép dễ dãi (ví dụ MIT, BSD, Apache-2.0), cho phép dùng thương mại mà không phải công khai mã nguồn của chúng tôi. Mỗi thành phần giữ giấy phép riêng của nó. Hợp đồng có phụ lục liệt kê các thành phần này.
 
 ---
 

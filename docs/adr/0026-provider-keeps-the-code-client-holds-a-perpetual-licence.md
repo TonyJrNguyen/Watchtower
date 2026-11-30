@@ -1,5 +1,7 @@
 # The provider keeps the code; the client holds a perpetual licence
 
+> Superseded on 2026-11-30 by [ADR 0036](0036-watchtower-stays-the-providers-product-used-as-a-service.md): Watchtower stays the provider's product and the client uses it as a service; the code reaches the client only if the provider stops the service altogether.
+
 The client proposal (`docs/client/04-solution-proposal-and-cost.md`) priced the build and the maintenance but did not say who owns the source code. The provider keeps ownership of the code. The client receives a **perpetual, non-exclusive licence** to use the system for its own business, with no limit on the number of users, and the **source code is handed over** if the provider stops maintaining the system. Decided by Tony on 2026-11-07. The contract clause still needs a lawyer's review.
 
 ## Considered options

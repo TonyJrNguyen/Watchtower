@@ -4,7 +4,7 @@ Watchtower is a closed, paid build, and two facts about it decide which open-sou
 
 ## Considered options
 
-- **Allow copyleft where it is "only a library".** Rejected. GPL code bundled into the PWA would bring the whole frontend under the GPL. AGPL code on the server would give every staff member the right to the full server source, which conflicts with [ADR 0026](0026-provider-keeps-the-code-client-holds-a-perpetual-licence.md).
+- **Allow copyleft where it is "only a library".** Rejected. GPL code bundled into the PWA would bring the whole frontend under the GPL. AGPL code on the server would give every staff member the right to the full server source, which conflicts with [ADR 0036](0036-watchtower-stays-the-providers-product-used-as-a-service.md) (and ADR 0026 before it).
 - **Allow source-available licences (SSPL, BSL/BUSL, Elastic License, Commons Clause, RSAL).** Rejected. They restrict commercial use and their terms change between releases.
 
 ## Consequences
