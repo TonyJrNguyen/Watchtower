@@ -381,24 +381,25 @@ After the warranty, support is provided under the maintenance contract in sectio
 
 ## 9. INTELLECTUAL PROPERTY, SOURCE CODE AND DATA
 
-> **Draft of 2026-11-08, pending legal review.** Not yet agreed with you; the final wording goes into the contract.
+> **Draft of 2026-11-30, pending legal review.** Replaces the draft of 2026-11-08. Not yet agreed with you; the final wording goes into the contract.
 
-**9.1 Ownership.** We keep ownership of the system's source code, design, technical documentation and the reusable components inside it, including those we built before or outside this project. Paying for the build does not transfer that ownership.
+**9.1 Ownership.** Watchtower is our product. We keep ownership of its source code, design, technical documentation and every component inside it, including those we built before or outside this project and the features built at your request (section 9.4). Paying for the build or for the service does not transfer that ownership.
 
-**9.2 Your licence.** Once each phase is paid in full, you hold a **perpetual, non-exclusive licence** to use what that phase delivered, for running your own business:
-- no limit on the number of users, staff accounts or devices, and no yearly licence fee;
-- the licence continues if you end the maintenance contract, as long as the system keeps running in an environment you or we provide;
+**9.2 Your right to use.** While the service in section 6.2 runs, you may use the system to run your own business:
+- with no limit on the number of users, staff accounts or devices;
 - you may not resell the system, license it to others, or provide it to another business.
 
-**9.3 Your data.** Everything entered into the system — staff records, registrations, schedules, pay rates, lateness records and the activity log — belongs to you, whoever owns the code. We use it only to run and support the system, and it is stored on servers in Vietnam. At any time, including when a contract ends, you can ask for a full export in a common format (CSV or Excel), delivered within 10 working days.
+The service runs for a minimum of 12 months, then renews each year.
 
-**9.4 Source code handover.** We hand you the source code if:
-- (a) we stop providing maintenance for the system, or stop operating; or
-- (b) we fail to provide the maintenance agreed in section 6.2 and do not remedy the failure within 30 days of your written notice.
+**9.3 Your data.** Everything entered into the system (staff records, registrations, schedules, pay rates, lateness records and the activity log) belongs to you. We use it only to run and support the system. It is stored on servers in Vietnam and kept apart from any other shop's data. At any time you can ask for a full export in a common format (CSV or Excel), delivered within 10 working days.
 
-The handover includes the source code at its latest version in use, the instructions to build and deploy it, and the database structure and data-migration scripts, delivered within 15 working days of the trigger. From then on you, or a provider you choose, may modify and maintain the code to keep running your own business. The resale limits in section 9.2 still apply, and we keep ownership.
+**9.4 Features built at your request.** A feature we build because you asked for it becomes part of the product. You pay for its development, and we may offer it to other customers. Your data and your settings are never shared. We build a feature this way only when other shops could use it too; work that only your shop needs is quoted separately or declined.
 
-**9.5 Third-party components.** The system uses open-source components under permissive licences (for example MIT, BSD and Apache-2.0) that allow commercial use without disclosing our code. Each keeps its own licence. The contract carries an annex listing them.
+**9.5 If you end the service.** You can end the service at the end of the minimum term or of any yearly renewal. Use of the system then stops. For 30 days after that you keep read-only access, and we deliver a full export of your data.
+
+**9.6 If we stop the service.** If we stop providing the service altogether, we hand you a copy of the source code at its latest version in use, the instructions to build and deploy it, and the database structure and data-migration scripts, within 15 working days. You then have a perpetual right to use that copy, and to have it modified and maintained by a provider you choose, to run your own business. This is a right of use, not ownership, and the limits in section 9.2 on reselling and providing the system to others still apply.
+
+**9.7 Third-party components.** The system uses open-source components under permissive licences (for example MIT, BSD and Apache-2.0) that allow commercial use without disclosing our code. Each keeps its own licence. The contract carries an annex listing them.
 
 ---
 
