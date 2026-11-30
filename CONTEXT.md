@@ -119,7 +119,7 @@ _Avoid_: Submission period
 The moment the registration window closes and registrations become read-only. Assignment can only start after it.
 
 **Registration order** (Thứ tự đăng ký):
-The ranking of staff by when they first saved their registration for the week, which the Administrator uses to give priority to those who registered first. A later change keeps the place; a draft saved automatically at the lock takes the time of its last edit. Shown as a small "T5 08:03" label on markers registered and not yet placed, in the side panel and as the order of the Add list.
+The ranking of staff by when they first saved their registration for the week, which the Administrator uses to give priority to those who registered first. A later change keeps the place; a draft saved automatically at the lock takes the time of its last edit. Shown in the details of a marker registered and not yet placed, in the side panel and as the order of the Add list. Markers carry no time label since v1.21.
 _Avoid_: Queue, sign-up order, submission time
 
 **Counted as free**:
