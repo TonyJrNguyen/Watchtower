@@ -1,7 +1,7 @@
 # Shift Scheduling & People Management — Epic & Story Breakdown
 
-**Source:** `shift-scheduling-solution-requirements.md` v1.14 (2026-11-16), the approved Phase 1 prototype `prototypes/phase1-demo.html` and, for every change from v1.9 to v1.14, the Phase 1 wireframe `prototypes/phase1-wireframe/wireframe.html` (approved up to v1.10 on 2026-10-17, reviewed by the client in the Try-out since)
-**Status:** Draft for internal review. Revised 2026-09-29, 2026-10-04, 2026-10-11, 2026-10-17 and 2026-11-16 — see §0. Story IDs are stable once agreed; requirement IDs map back to the PRD.
+**Source:** `shift-scheduling-solution-requirements.md` v1.21 (2026-11-30), the approved Phase 1 prototype `prototypes/phase1-demo.html` and, for every change from v1.9 to v1.21, the Phase 1 wireframe `prototypes/phase1-wireframe/wireframe.html` (approved up to v1.10 on 2026-10-17, reviewed by the client in the Try-out since)
+**Status:** Draft for internal review. Revised 2026-09-29, 2026-10-04, 2026-10-11, 2026-10-17, 2026-11-16, 2026-11-18, 2026-11-20 and 2026-11-30 — see §0. Story IDs are stable once agreed; requirement IDs map back to the PRD.
 **Convention:** Mike Cohn use case + Gherkin acceptance criteria. Every story is a vertical slice (UI + API + data), never a technical layer.
 
 ---
@@ -104,6 +104,8 @@ This document was first written on 2026-09-08 against PRD v1.1. This revision br
 **Revision 2026-11-20 (PRD v1.20):** a position chip gives the position at once to the selected periods, and *Apply to the selected shifts* is removed. S-4.12 loses an action and is not re-estimated. **Phase 1 stays at 270 md.**
 
 **Revision 2026-11-18 (PRD v1.18):** several selected periods in the side panel, with positions kept for unticked periods until Save and *Apply to the placed shifts*, add **+1 md** to S-4.12 (12 → 13). **Phase 1 goes from 269 md to 270 md.**
+
+**Revision 2026-11-30 (acceptance criteria brought to PRD v1.21, ahead of the build):** the estimates above were revised release by release, but several stories still carried acceptance criteria from before the change. Rewritten or added, with no change to any story's md: S-1.14 (Topping, catalogue colour, order and marks), S-1.16 (no limit on usual positions, ADR 0029), S-3.7 (Latte, Topping, the marks badge), S-4.1 (marker states without hue, warning dot, folded "+N"), S-2.10 (v1.21: no time label on markers and no toolbar switch; the times are in a marker's hover details), S-4.12 (rewritten to v1.21: ticks are the day after Save, difference Save with its version check, selected periods, chips give the position at once, *Apply to the placed shifts*, leave dialog, selection tint; no usual positions in the panel), S-4.14 (Add places at once in a draft week, Cancel takes it back), S-4.17 (Day and Week only), S-4.19 (placed markers first, grouped by position) and S-7.2 (no grace on an agreed late start). Enablers: ENABLER-4 follows ADR 0028, ENABLER-6 gains the staging environment and the night release window (ADR 0035, +1 md), and the new ENABLER-7 covers tenant scoping (NFR-12, ADR 0034, 2 md). Build order and priorities are in `docs/delivery/03-phase1-build-roadmap.md`. **Phase 1 stories stay at 270 md; Phase 0–1 enablers go from 17 md to 20 md.**
 
 ---
 
@@ -414,12 +416,17 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 #### S-1.14 — Administrator edits the registration window, position catalogue and skip reasons
 - **As an** Administrator
 - **I want to** adjust the registration window, the positions with their sub-positions and attributes, and the publish-gate skip reasons
-- **so that** renaming "Bồn" or adding a skip reason doesn't wait for a release.
+- **so that** renaming "Topping" or adding a skip reason doesn't wait for a release.
 
 **AC — Scenario: a rename changes the label only**
-- **Given** "Bồn" is a sub-position of Pha chế with existing assignments
+- **Given** "Topping" is a sub-position of Pha chế with existing assignments
 - **When** I rename it and save
 - **Then** every screen shows the new label, existing assignments keep their data, and the change is logged.
+
+**AC — Scenario: colour, order and mark come from the catalogue** *(PRD v1.11)*
+- **Given** the seven positions in the client's order, each with its colour, and each sub-position or attribute with its mark ("1"–"4" for Pha chế)
+- **When** I change a position's colour or move it in the order and save
+- **Then** markers, chips, the Staffing section, the export and grouping in a cell (S-4.19) all follow the new colour and order, and the change is logged.
 
 **Requirements:** FR-O28, FR-S1, FR-O33, NFR-1 · **Effort:** 6 md
 **Note:** in Phase 1 per CLAUDE.md (2026-09-29). Positions carry no rate (PRD v1.10); which position is the shift lead is part of the catalogue. Deactivating a position hides it from new assignments but keeps it on past ones.
@@ -460,13 +467,13 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **When** the next week is published
 - **Then** Kiểm tra đơn keeps its place, and Phục vụ does not come back until staff A works more than 50 further hours in it.
 
-**AC — Scenario: at most two**
-- **Given** staff A has two usual positions
-- **When** I choose a third in the staff form
-- **Then** it is refused with "At most 2 usual positions. Remove one before choosing another." and nothing changes.
+**AC — Scenario: no limit on their number** *(PRD v1.13, ADR 0029)*
+- **Given** over the last 12 published weeks staff A has more than 50 hours in each of Bếp, Phục vụ and Pha chế, and I have set Kiểm tra đơn by hand
+- **When** I publish the week
+- **Then** staff A has all four as usual positions, with no ranking among them, and the ones set by hand look the same as the ones learned.
 
 **Requirements:** FR-A12, FR-A2, NFR-1, PositionHours (PRD §4.10) · **Effort:** 4 md
-**Note:** hours are published assignments by clock time (the whole of CA 5 counts 6 hours), Phụ trách excluded; on a tie the position already held stays. The 2 / 50 h / 12-week values are settings. Staff never see which positions are their usual ones.
+**Note:** hours are published assignments by clock time (the whole of CA 5 counts 6 hours), Phụ trách excluded; totals follow later changes to a published assignment. The 50 h / 12-week values are settings. The limit of two, its ranking and its tie rule were removed in PRD v1.13. Staff never see which positions are their usual ones.
 
 ---
 
@@ -651,7 +658,7 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 **AC — Scenario: the first save sets the rank**
 - **Given** staff A first saved on Thursday 08:03 and changed their registration on Friday 09:10, and staff B first saved on Thursday 10:15
 - **When** I open the calendar after the cutoff
-- **Then** A ranks before B; A's unplaced markers carry "Thu 08:03" on their top-left edge unless I turn the labels off in the toolbar; A's side panel says "Registered 1st of N · first saved Thu 08:03 · last changed Fri 09:10"; and the Add list puts A first.
+- **Then** A ranks before B; hovering one of A's unplaced markers shows "Registered 1st · first saved Thu 08:03", and markers carry no time label of their own (PRD v1.21); A's side panel says "Registered 1st of N · first saved Thu 08:03 · last changed Fri 09:10"; and the Add list puts A first.
 
 **AC — Scenario: no registration, no rank**
 - **Given** staff C registered nothing
@@ -757,9 +764,9 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **so that** the schedule says what each person is actually doing without splitting headcount.
 
 **AC — Scenario: label and colour follow the position**
-- **Given** I give a placed staff member Pha chế with sub-positions Matcha and Trà
+- **Given** I give a placed staff member Pha chế with sub-positions Latte and Trà
 - **When** I look at the calendar and the side panel
-- **Then** the label reads "Pha chế - Matcha, Trà", the marker is Pha chế's colour, and headcount, coverage, rate and the experience flag all read Pha chế only.
+- **Then** the label reads "Pha chế - Latte, Trà", the marker's badge reads "2·3", the marker is Pha chế's colour, and headcount, coverage, rate and the experience flag all read Pha chế only.
 
 **AC — Scenario: Phụ trách needs exactly one of Trong or Ngoài**
 - **Given** staff B's shift-lead switch is on
@@ -767,7 +774,7 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **Then** the save is refused with the reason; with exactly one it saves, and counts once toward Phụ trách's need, which covers Trong and Ngoài together.
 
 **Requirements:** FR-O45 (staff-side display *proposed pending client confirmation*), FR-O1, §3.3 · **Effort:** 4 md
-**Note:** seven positions, in this order — Phụ trách (Trong, Ngoài; exactly one required), Thu Ngân – Offline, Thu Ngân – Online, Kiểm tra đơn, Pha chế (Trà sữa, Matcha, Trà, Bồn), Phục vụ (attribute Bưng bàn), Bếp (PRD v1.11: QC removed, client colours and order). Other than on Phụ trách, sub-positions and attributes are optional and may be combined.
+**Note:** seven positions, in this order — Phụ trách (Trong, Ngoài; exactly one required), Thu Ngân – Offline, Thu Ngân – Online, Kiểm tra đơn, Pha chế (Trà sữa 1, Latte 2, Trà 3, Topping 4), Phục vụ (attribute Bưng bàn), Bếp (PRD v1.11: QC removed, client colours and order; Matcha and Bồn renamed Latte and Topping on 2026-11-10). Other than on Phụ trách, sub-positions and attributes are optional and may be combined.
 
 ---
 
@@ -799,8 +806,23 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **When** I open the week
 - **Then** every active staff member appears in each period they registered — or in every period, drawn as "counted as free", if they registered nothing — as a pill labelled with their nickname, never collapsed into a count; each cell shows the people placed against the headcount needed and how many more are free but not placed; cells grow to fit; the full name shows on hover; **and** while registration is still open the calendar is read-only.
 
+**AC — Scenario: states are told apart without relying on hue** *(PRD v1.11–v1.16)*
+- **Given** a cell holding a registered-and-unplaced staff member, a staff member counted as free, one placed without a position, one placed as Pha chế - Latte, Trà outside their availability, and a deactivated staff member still holding the shift
+- **When** the calendar renders
+- **Then** the unplaced one is an unfilled marker with a dashed outline and a check, the one counted as free is fainter with no check, the placed ones are solid, the Pha chế one is in Pha chế's colour with "2·3" in a small badge on its top-right corner and a warm warning dot on its bottom-right corner, and the deactivated one's nickname is struck through; where room is short the nickname is shortened, never the marks.
+
+**AC — Scenario: warnings on the dot**
+- **Given** staff A registered only CA 1 on Tuesday (below the daily minimum) and is not placed there
+- **When** the calendar renders
+- **Then** A's Tuesday CA 1 marker carries the warning dot; **and When** A is placed in Tuesday CA 1, **Then** that marker no longer shows this warning; the other warnings — placed outside availability, a position without experience, a Phụ trách shift whose holder's switch is off, custom times not yet decided — keep the dot wherever they apply.
+
+**AC — Scenario: folded markers**
+- **Given** staff A registered CA 1 and CA 2 on Monday and is placed in CA 1 only
+- **When** the calendar renders
+- **Then** A's CA 2 marker is folded into a "+N" marker at the end of the cell; hovering it lists the full names; selecting it opens a list titled *Registered*, the period and the date, with each folded staff member and the shifts they hold that day; choosing A brings their marker back and opens their side panel with CA 2 selected, and it folds back when the panel closes unless Save placed them there.
+
 **Requirements:** FR-O3, FR-O10, FR-O23, FR-O42, FR-A11 · **Effort:** 16 md *(above the Ready limit; split at planning into read view, states, marks and warnings, and hover/tap)*
-**Note (v1.9):** markers also carry a star (every period registered), a clock (custom times) and a note icon; the open person is outlined in the accent colour; the week's state shows Draft in yellow and Published in green.
+**Note (v1.9, amended v1.11):** markers also carry a star (every period registered), a clock (custom times) and a note icon; the open person is outlined in the accent colour; the week's state is a labelled **Draft** or **Published** badge beside the week's title. The selection tint is in S-4.12.
 **Note:** colour identifies the position, never the person (FR-O42). The prototype is the reference layout.
 
 ---
@@ -985,28 +1007,54 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **I want to** select someone on the calendar and handle their whole day in a panel beside it
 - **so that** I can assign and still see the rest of the week.
 
-**AC — Scenario: several periods at once, calendar still visible**
+*Rewritten 2026-11-30 to PRD v1.20 (ADR 0031 as amended). FR-O43 is the full rule; the scenarios below are the ones to test first.*
+
+**AC — Scenario: the panel opens beside the calendar**
 - **Given** registration has locked and the week is in draft
-- **When** I select staff A's pill in Tuesday CA 1
-- **Then** a side panel opens beside the calendar (a bottom sheet below 1280 px wide) showing staff A's full name, usual positions (with Phụ trách while their switch is on), what they registered this week and the shifts and hours already placed; I can select any of Tuesday's periods and place them, give one position with optional sub-positions (Phụ trách only if their shift-lead switch is on, each position marked when they have no experience in it), clear the position, or take them off; I can step to the previous or next day for staff A; and each change is logged with the day's assignments before and after.
+- **When** I select staff A's marker in Tuesday CA 1
+- **Then** a side panel opens beside the calendar (a bottom sheet below 1280 px wide) showing staff A's full name and nickname, what they registered this week, their registration order and times (S-2.10), and the shifts and hours already placed; it lists Tuesday's five periods with, for each, whether A registered it, what A holds and any custom times; registered periods are marked prominently, A's note for the day is shown, and the Shifts, Position and Reason sections are collapsed on first opening and stay as I leave them; I can step to the previous or next day for A. The panel does not list A's usual positions (PRD v1.21); a position chip outside A's experience still carries its flag.
 
-**AC — Scenario: one Save, always available**
+**AC — Scenario: ticks are the day after Save** *(ADR 0031)*
+- **Given** staff A holds CA 1 as Phục vụ and CA 3 as Bếp on Tuesday
+- **When** I open A's panel from CA 2, which A doesn't hold
+- **Then** CA 1 and CA 3 are ticked, and CA 2 is ticked as a suggestion, marked as an addition, which on its own is not an unsaved change; **and When** I untick CA 3 and press Save, **Then** only CA 3 is taken off, CA 1 keeps its position, details and times, each row showed before Save whether it would be added, taken off or changed, and the Save button counted the changes.
+
+**AC — Scenario: nothing ticked takes them off the day**
 - **Given** staff A holds CA 1 and CA 2 on Tuesday
-- **When** I unselect every period and press Save or Take off
-- **Then** a confirmation lists both shifts and, once confirmed, staff A is off every shift that day; **and Given** I deselect every position and press Save, **Then** the selected periods stay placed with no position.
+- **When** I choose *Clear all* and press Save
+- **Then** a confirmation lists both shifts and, once confirmed, staff A is off every shift that day; there is no separate Take off button.
 
-**AC — Scenario: what the panel shows**
-- **Given** staff A registered CA 1 with a note and asked for custom times on CA 5
-- **When** I open their panel for that day
-- **Then** registered periods carry a green "Registered" chip, CA 5 shows the custom times, the note is shown, and the Shifts, Position and Reason sections collapse and stay as I left them.
+**AC — Scenario: a position chip goes at once to the selected periods** *(PRD v1.18, v1.20)*
+- **Given** A's panel was opened from CA 1, so CA 1 alone is selected, and I also select the CA 2 row
+- **When** I select the Pha chế chip
+- **Then** CA 1 and CA 2 both get Pha chế at once, with no further action, every other period keeps its own position, and no tick or selection changes; **and When** I select the Pha chế chip again, **Then** it is cleared from CA 1 and CA 2; **and Given** an unticked selected period was given a position, **Then** its row shows it faded and marked *not placed*, and nothing is saved for it unless I tick it before Save.
+
+**AC — Scenario: no period selected, a chip only chooses**
+- **Given** no period is selected and CA 1–CA 3 are ticked
+- **When** I select the Bếp chip
+- **Then** nothing changes until I press *Apply to the placed shifts (3)*, which gives Bếp to every ticked period; the action is unavailable while its count is 0, no position is chosen, or Phụ trách lacks Trong or Ngoài; and the panel says that a chip only chooses.
+
+**AC — Scenario: the chips follow the selection**
+- **Given** CA 1 holds Phục vụ and CA 2 holds Bếp
+- **When** I select the CA 1 row, then also the CA 2 row
+- **Then** the chips first show Phục vụ, then none, because the selected periods differ, and the panel says they hold different positions.
+
+**AC — Scenario: leaving, resetting and a stale day**
+- **Given** the panel holds unsaved changes
+- **When** I select another staff member's marker, move to another day, change the view or select an empty spot of the calendar
+- **Then** I am asked to **Save**, **Discard** or **Stay**; *Reset* returns the panel to what A held when it opened or was last saved, and *Cancel* closes it without saving and without asking; **and Given** someone else changed A's Tuesday since the panel loaded it, **When** I press Save, **Then** the save is refused, the panel keeps my changes and reloads the day, and nothing is overwritten unseen.
+
+**AC — Scenario: selection tint** *(PRD v1.16)*
+- **Given** staff A is placed on Monday and Wednesday and registered Tuesday too
+- **When** I select A's placed marker, **Then** every cell where A is placed is tinted warm, background only; **and When** I select A's unplaced marker instead, **Then** only the cells A registered and is not placed in are tinted cool.
 
 **AC — Scenario: after publication**
 - **Given** the week is published
-- **When** I press Save with no position chosen
-- **Then** the save is refused with "A published shift needs a position" — new shifts must carry a position, and published shifts are cancelled or shortened through S-4.9 and S-4.10.
+- **When** I press Save while a newly ticked or changed period has no position
+- **Then** the save is refused with "A published shift needs a position" (the button stays clickable); unticking a published period cancels that assignment and requires a reason; and a published shift is shortened through S-4.10.
 
-**Requirements:** FR-O43, FR-O29, FR-S22, FR-O50, FR-O51, NFR-1 · **Effort:** 13 md *(above the Ready limit; split at planning into the panel view, the difference Save with its version check, the leave dialog, the selection tint and the selected periods)*
-**Note:** assignments with times that don't match the periods are shown in the panel but edited in the shift dialog.
+**Requirements:** FR-O43, FR-O29, FR-O14, FR-S22, FR-O50, FR-O51, NFR-1 · **Effort:** 13 md *(above the Ready limit; split at planning into the panel view, the difference Save with its version check, the leave dialog, the selection tint and the selected periods)*
+**Note:** assignments with times that don't match the periods are shown in the panel with their tick locked and are edited in the shift dialog. Every Save is logged with the day's assignments before and after. Placing by custom or standard times is S-4.20; Add's placement is S-4.14.
 
 ---
 
@@ -1033,9 +1081,19 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 **AC — Scenario: default list and search**
 - **Given** registration has locked
 - **When** I choose Add in Wednesday CA 1
-- **Then** the list shows only active staff who didn't register that period, by full name, each with any other shift they hold that day and their usual positions; **and When** I search by name, **Then** staff who did register, staff counted as free and staff already in this shift also appear, tagged as such; **and When** I pick someone, **Then** they are ticked in the staff list and open in the side panel with Wednesday CA 1 selected.
+- **Then** the list shows only active staff who didn't register that period, by full name, sorted by registration order (S-2.10), each with any other shift they hold that day and their usual positions; **and When** I search by name, **Then** staff who did register, staff counted as free and staff already in this shift also appear, tagged as such.
 
-**Requirements:** FR-O46, FR-O12 · **Effort:** 4 md
+**AC — Scenario: Add places at once in a draft week** *(PRD v1.13)*
+- **Given** the week is a draft
+- **When** I pick staff A from Add in Wednesday CA 1
+- **Then** A is ticked in the staff list, placed in Wednesday CA 1 at once with no position and flagged out-of-availability, and their side panel opens with that period selected; the placement stays if I close the panel without saving or press Reset, and can be undone (S-4.18); **and When** I press the panel's Cancel before anything is saved in that opening, **Then** the placement is taken back with the panel's other changes, logged, and leaves no step to undo.
+
+**AC — Scenario: Add in a published week**
+- **Given** the week is published
+- **When** I pick staff A from Add
+- **Then** only the side panel opens, with that period ticked as an addition, since a new shift must carry a position.
+
+**Requirements:** FR-O46, FR-O12, FR-O48 · **Effort:** 4 md
 
 ---
 
@@ -1073,13 +1131,18 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 
 #### S-4.17 — Administrator views the calendar by day or week, and looks back at earlier weeks
 - **As an** Administrator
-- **I want to** switch the calendar between one day, three days and the whole week, move backwards and forwards, and open earlier weeks
+- **I want to** switch the calendar between one day and the whole week, move backwards and forwards, and open earlier weeks
 - **so that** I can focus on a busy day without losing the week, and check what was scheduled before.
 
-**AC — Scenario: views and navigation**
+**AC — Scenario: views and navigation** *(rewritten 2026-11-30: Day and Week only, PRD v1.14)*
 - **Given** the calendar opens on the Week view of the week being scheduled, Monday to Sunday
-- **When** I choose 3 Days and press next twice
-- **Then** the calendar shows three days at a time, moving three days on each press and staying in 3 Days; a range crossing into the next week shows each day with its own week's data; switching to Week moves to the Monday of the first day shown; next stops at the end of the week being scheduled; **and** `<<` goes to the oldest week with data, `>>` returns to the week being scheduled, and the date picker jumps to the range holding the date I pick.
+- **When** I choose Day and press next twice
+- **Then** the calendar shows one day at a time, moving one day on each press and staying in Day; switching to Week moves to the Monday of that day's week; next stops at the end of the week being scheduled; **and** `<<` goes to the oldest week with data, `>>` returns to the week being scheduled, the date picker jumps to the range holding the date I pick, and each control is disabled where it would not move.
+
+**AC — Scenario: into a day from the header or the panel** *(PRD v1.13)*
+- **Given** the Week view
+- **When** I select Thursday's date in the calendar's header
+- **Then** the Day view of Thursday opens; **and Given** a side panel is open for staff A on Tuesday, **When** I switch to Day, **Then** Tuesday is shown.
 
 **AC — Scenario: earlier weeks are read-only**
 - **Given** I go back to a published earlier week
@@ -1092,9 +1155,9 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **Then** staff A is not on the calendar, staff B is (counted as free), and staff C is; **and** if no one is in range the calendar says that no one registered for these dates.
 
 **AC — Scenario: phone**
-- **Given** a phone and the 3 Days or Week view
+- **Given** a phone and the Week view
 - **When** the calendar renders
-- **Then** it shows one day at a time with a tab for each day in view; in the Day view, previous and next replace the tabs.
+- **Then** it shows one day at a time with a tab for each day of the week; in the Day view, previous and next replace the tabs.
 
 **Requirements:** FR-O47, FR-O10, FR-O42, FR-O43, NFR-5 · **Effort:** 6 md
 **Note (2026-11-16):** the 3 Days view was removed in PRD v1.14; a header date opens its Day view, and Day starts from the open panel's day (v1.13).
@@ -1125,10 +1188,15 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 **AC — Scenario: inherited order**
 - **Given** CA 1 on Monday shows Alice, Bob, Charlie, David in that order
 - **When** CA 2 has everyone but Bob, plus Eve, and CA 3 has everyone but Alice, plus Frank and Grace
-- **Then** CA 2 reads Alice, Charlie, David, Eve and CA 3 reads Charlie, David, Eve, Frank, Grace; a marker with a warning goes first and a person added through Add goes last, in the order added, whatever the period.
+- **Then** CA 2 reads Alice, Charlie, David, Eve and CA 3 reads Charlie, David, Eve, Frank, Grace; among the markers not placed, a marker with a warning goes first and a person added through Add goes last, in the order added, whatever the period.
+
+**AC — Scenario: placed markers first, grouped by position** *(PRD v1.11, v1.19)*
+- **Given** in Monday CA 2 Eve and Alice are placed as Pha chế, Bob as Phụ trách, David is placed with no position, and Charlie and Frank registered and are not placed
+- **When** the calendar renders
+- **Then** the cell reads Bob (Phụ trách), then Alice, Eve (Pha chế, A–Z), then David (placed without a position), then Charlie and Frank in the inherited order, then any "+N" marker last; a warning never moves a marker within its position group, and placed markers do not inherit a place down the day.
 
 **Requirements:** FR-O49 · **Effort:** 5 md
-**Note:** "placed outside availability" is not a warning for this order, otherwise every manually added person would be both first and last. Needs the order of manual additions stored.
+**Note:** for this order only, "placed outside availability" and "registered day below the daily minimum" are not warnings (the first because every manually added person carries it). Groups follow the catalogue order (S-1.14). Needs the order of manual additions stored.
 
 ---
 
@@ -1140,7 +1208,7 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 **AC — Scenario: undecided, then decided**
 - **Given** staff A registered CA 5 on Friday with custom times 18:00–23:00
 - **When** I open the calendar
-- **Then** staff A's CA 5 marker shows a clock and an orange dot, sits first in the cell, and is listed under needs attention; **and When** I place them choosing "by their times", **Then** the assignment is 18:00–23:00 and keeps the clock; **or** choosing "by the standard times", **Then** it is 17:00–23:00 and both marks go.
+- **Then** staff A's CA 5 marker shows a clock and the warning dot, sits first in the cell, and is listed under needs attention; **and When** I place them choosing "by their times", **Then** the assignment is 18:00–23:00 and keeps the clock; **or** choosing "by the standard times", **Then** it is 17:00–23:00 and both marks go.
 
 **Requirements:** FR-O50, FR-S21, FR-O43, NFR-1 · **Effort:** 3 md
 
@@ -1159,7 +1227,7 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 **AC — Scenario: switched off with shifts in place**
 - **Given** staff A holds Phụ trách in Wednesday CA 1 and I turn their switch off (S-1.15)
 - **When** I view Wednesday
-- **Then** the shift stays with an orange dot and "Shift lead turned off, needs another lead", is listed under Filters → needs attention → Shift lead turned off, and is paid at staff A's base rate until reassigned.
+- **Then** the shift stays with the warning dot and "Shift lead turned off, needs another lead", is listed under Filters → needs attention → Shift lead turned off, and is paid at staff A's base rate until reassigned.
 
 **Requirements:** FR-O51, FR-O45, FR-O11, FR-C13 · **Effort:** 3 md
 **Note:** the one block among positions (ADR 0021); every other position only flags (S-4.6).
@@ -1429,7 +1497,13 @@ Effort is in man-days (md), covering design + build + test for that slice. Where
 - **When** an arrival is recorded 8 minutes late · **Then** no late penalty and no deduction are recorded
 - **When** an arrival is recorded 12 minutes late · **Then** a late penalty is recorded, the week's bonus preview shows "lost" (S-7.7), and pay is untouched.
 
-**Requirements:** FR-S9, FR-O25 · **Effort:** 5 md
+**AC — Scenario: no grace on an agreed late start** *(PRD v1.11, v1.15; ADR 0023)*
+- **Given** staff A's published 07:00–11:00 shift was moved to start at 08:00 and marked as an agreed late arrival, or A was placed by custom times starting after the period's start (S-4.20)
+- **When** an arrival is recorded at 08:03
+- **Then** a late penalty and a 6-minute deduction are recorded from minute 1, the hours count from 08:00 with no paid tolerance, and the agreed-late mark is in the audit log with the change.
+
+**Requirements:** FR-S9, FR-S17, FR-O24, FR-O25 · **Effort:** 5 md
+**Note:** both grace durations (10 minutes, and 0 on an agreed late start) are settings.
 
 ---
 
@@ -1822,11 +1896,12 @@ These are not user stories. They carry no direct user value and must be sized se
 | **ENABLER-1** | Scheduling data model + Asia/Ho_Chi_Minh handling | Sprint 1 | 4 md | NFR-11. Timestamps stored with timezone so a future config option needs no migration. |
 | **ENABLER-2** | Audit log infrastructure | Sprint 1 | included in S-1.7 | Load-bearing: the only record of why a schedule changed. |
 | **ENABLER-3** | PWA shell (Phase 1); service worker push and install flow (Phase 2) | Sprint 1 / Phase 2 | included in S-1.9 / S-6.1 | Precondition for push on iOS. |
-| **ENABLER-4** | Calendar component (build vs. adopt), able to render the prototype's pill cells and one-day phone view | Sprint 3 | 5 md | Drives E3, E4 and S-16.5. Decide before Sprint 5. |
+| **ENABLER-4** | Calendar grid built in-house ([ADR 0028](../adr/0028-build-the-weekly-calendar-ourselves.md)), able to render the marker cells, the one-day phone view and 40 staff on an old phone | Before the calendar milestone | 5 md | Drives E3, E4 and S-16.5. Build vs. adopt was decided on 2026-11-08: built in-house. |
 | **ENABLER-5** | Lateness & bonus rules engine as a pure, unit-testable module | Sprint 9 | 4 md | Same rules run on manual input (Phase 1) and clock input (Phase 3). Isolating them is what makes FR-O25 true. |
-| **ENABLER-6** | Environments, CI/CD, backups, restore drill | Phase 0 | 4 md | Payroll data. A restore that has never been tested is not a backup. |
+| **ENABLER-6** | Environments (production and a staging environment with sample data only), CI/CD with automatic deploys only between 23:00 and 07:00, backups, restore drill | Phase 0 | 5 md (was 4) | Payroll data. A restore that has never been tested is not a backup. Staging and the night window come from [ADR 0035](../adr/0035-releases-ship-outside-opening-hours.md); migrations must keep the running version working so a release can be rolled back the same night. |
+| **ENABLER-7** | Tenant scoping: a tenant identifier on every client record from the first migration, set on the server from the signed-in account, every query and read rule scoped by it, per-tenant settings for the configurable rules, and a CI test that no query returns another tenant's records | Phase 0, before the first story | 2 md | NFR-12, [ADR 0034](../adr/0034-data-is-tenant-ready.md). Cheap now, a live-data migration later. |
 
-**Enabler and spike total (Phase 0–2): 24 md** (SPIKE-2 done).
+**Enabler and spike total (Phase 0–2): 27 md** (SPIKE-2 done), of which **20 md in Phase 0–1** (ENABLER-1, -4, -5, -6, -7).
 
 ---
 
