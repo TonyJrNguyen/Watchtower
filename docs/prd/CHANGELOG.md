@@ -3,6 +3,13 @@
 Each entry matches a commit that applies a patch from a chat session with
 Claude. For the details of each change, see the commit or the chat history.
 
+## v1.21 — 2026-11-30
+- Following the feedback sheet's tab 12.17 (items 1, 5 and 6, from the client) and Tony's go-ahead of 2026-11-30; recorded in `docs/feedback/2026-11-18-client-feedback.md`
+- **Side panel:** the *All* quick action is removed, and *Add registered periods* and *Clear all* keep their places with the space between them left empty. The panel no longer lists the staff member's usual positions, so it is shorter; the staff list, the staff form and Add still show them, and the position chips still flag a position outside experience. Amended FR-O43, FR-A12
+- **Registration order:** markers registered and not yet placed no longer carry the time of the first save, and the toolbar switch for it is removed; the order and times stay in the marker's hover details, the side panel and the Add list. Amended FR-S23, FR-O42
+- Item 2 of the tab (giving positions) is the feedback v1.20 answered, as Tony confirmed; items 3 and 4 (the highlight of placed staff and the tick, the filters) are in video clips and are left for later
+- §5 (new resolved block), §5.0 (two rows) and §5.3 updated accordingly. CONTEXT.md: *registration order*. Backlog not re-estimated: S-2.10 loses the label and its switch, and S-4.12 loses an action and a line. Their acceptance criteria still describe them and are to be updated in the backlog
+
 ## v1.20 — 2026-11-20
 - Following the client's feedback that the side panel took too many clicks, and Tony's decision of 2026-11-20 (option b of H1, round 6)
 - **A position chip gives the position at once** to every selected period, ticked or not; selecting it again clears it. *Apply to the selected shifts (N)* is removed; *Apply to the placed shifts (N)* stays for every ticked period, and with no period selected a chip only chooses the position for it. The chips follow the selected periods whenever the selection changes. A calendar marker still selects only its own period. Amended FR-O43. ADR 0031 amended

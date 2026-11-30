@@ -153,7 +153,7 @@ const ui = {
   // Lịch tuần: undo/redo chỉ trong phiên (hist/fut), người thêm thủ công theo thứ tự thêm (manual), mục panel đang thu (secClosed)
   hist: [], fut: [], manual: new Map(), seq: 0, secClosed: new Set(["shifts", "pos", "reason"]) /* mặc định thu gọn cả ba mục (Tony 16/11) */, saveAs: "reg", panelMsg: "", panelReason: "", needCopied: false,
   // Giờ đăng ký trên chip (FR-S23, bật mặc định), hộp Xuất lịch (FR-O52), lọc nhật ký
-  regTimes: true, exp: { scope: "week", day: 2, fmt: "img" }, hideDraft: false,
+  exp: { scope: "week", day: 2, fmt: "img" }, hideDraft: false,
   // Lịch rảnh: bản nháp (ranh, custom, notes) và bản đã Lưu (…Saved). Chủ quán chỉ thấy bản đã Lưu.
   ranh: MY_REG.map((x) => (x ? x.slice() : null)), custom: structuredClone(MY_CUSTOM), notes: { ...MY_NOTES }, noteOpen: new Set(),
 };
@@ -440,9 +440,8 @@ function marker(s, d, p) {
   // Ghi chú theo ngày: biểu tượng chỉ ở chip đầu tiên của người đó trong ngày, không lặp ở mọi ca
   const noteHere = noteAt(s, d) && PERIODS.find((pp) => shownIn(d, pp.i).includes(s))?.i === p;
   const solid = !!a?.pos.length, mk = marksOf(a);
-  const rs = !a && k === "reg" && ui.regTimes ? regSave(s) : null;
   const star = typeOf(s) === "all" ? `<svg viewBox="0 0 24 24" class="${solid ? "size-3 shrink-0 fill-current" : "size-3 shrink-0 fill-(--star) text-(--star)"}" aria-label="${L("Đăng ký mọi ca", "Every shift")}"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>` : "";
-  return `<button type="button" data-tip="${esc(tipFor(s, d, p))}" onclick="markerClick('${s.id}',${d},${p})" aria-pressed="${!!selected}" class="${cx("relative inline-flex h-6 max-w-[100%] cursor-pointer items-center gap-1 rounded-full border px-2 text-xs font-medium whitespace-nowrap outline-hidden transition-[filter] hover:brightness-95", style, selected && (ui.panel.ctx === p ? "ring-[3px] ring-primary ring-offset-1 ring-offset-surface" : "ring-2 ring-primary/45 ring-offset-1 ring-offset-surface"))}">${rs ? `<span class="pointer-events-none absolute -top-[7px] left-2 rounded-sm bg-surface px-0.5 text-[9px] leading-[11px] font-medium tabular-nums text-muted">${regT(rs.first)}</span>` : ""}${!a && k === "reg" ? ic("check", "-ml-0.5 size-3 opacity-80") : ""}${star}<span class="${cx("truncate", s.left && "line-through")}">${esc(s.nick)}</span>${warn ? `${WARN_DOT}<span class="sr-only">${L("Cần chú ý", "Needs attention")}</span>` : ""}${customShown(s, d, p) ? ic("clock", "size-3 opacity-80") : ""}${noteHere ? ic("message-square-text", "size-3 opacity-70") : ""}${mk ? `<span class="pointer-events-none absolute -top-[7px] -right-1 rounded-full bg-foreground px-1 text-[9px] leading-[13px] font-bold tabular-nums text-surface ring-2 ring-surface">${mk}</span>` : ""}</button>`;
+  return `<button type="button" data-tip="${esc(tipFor(s, d, p))}" onclick="markerClick('${s.id}',${d},${p})" aria-pressed="${!!selected}" class="${cx("relative inline-flex h-6 max-w-[100%] cursor-pointer items-center gap-1 rounded-full border px-2 text-xs font-medium whitespace-nowrap outline-hidden transition-[filter] hover:brightness-95", style, selected && (ui.panel.ctx === p ? "ring-[3px] ring-primary ring-offset-1 ring-offset-surface" : "ring-2 ring-primary/45 ring-offset-1 ring-offset-surface"))}">${!a && k === "reg" ? ic("check", "-ml-0.5 size-3 opacity-80") : ""}${star}<span class="${cx("truncate", s.left && "line-through")}">${esc(s.nick)}</span>${warn ? `${WARN_DOT}<span class="sr-only">${L("Cần chú ý", "Needs attention")}</span>` : ""}${customShown(s, d, p) ? ic("clock", "size-3 opacity-80") : ""}${noteHere ? ic("message-square-text", "size-3 opacity-70") : ""}${mk ? `<span class="pointer-events-none absolute -top-[7px] -right-1 rounded-full bg-foreground px-1 text-[9px] leading-[13px] font-bold tabular-nums text-surface ring-2 ring-surface">${mk}</span>` : ""}</button>`;
 }
 // Chip trên lịch chọn đúng một ca (PRD v1.18, Tony 18/11): chip khác của cùng người cùng ngày thì chỉ chọn ca đó;
 // bấm lại chip của ca đang được chọn duy nhất thì đóng panel; chip người khác hay ngày khác thì chuyển panel,
@@ -770,7 +769,8 @@ function panelBody(mobile) {
   const subRows = ui.posPick.filter((pid) => POS[pid].subs.length).map((pid) => `<div class="flex flex-wrap items-center gap-1.5"><span class="mr-1 text-xs text-muted">${posName(pid)}:</span>${POS[pid].subs.map(([id, vi, en, mk]) => { const on = ui.subPick.includes(id); return `<button type="button" aria-pressed="${on}" onclick="pickSub('${id}')" class="${cx("inline-flex h-7 cursor-pointer items-center gap-1 rounded-full px-2.5 text-xs font-medium outline-hidden", on ? "bg-foreground/[0.14] text-foreground inset-ring-1 inset-ring-foreground" : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10")}">${L(vi, en)}${mk ? `<span class="font-semibold text-muted">${mk}</span>` : ""}</button>`; }).join("")}</div>`).join("");
   const dayIdx = days.indexOf(d);
   const nothing = sel.size === 0;
-  const quick = ro ? "" : `<span class="-mr-1.5 flex text-xs">${[["reg", L("+ Ca đăng ký", "+ Registered")], ["all", L("Tất cả", "All")], ["none", L("Bỏ hết", "Clear all")]].map(([k, t]) => `<button type="button" onclick="quickSel('${k}')" class="inline-flex h-8 cursor-pointer items-center px-1.5 text-muted outline-hidden underline-offset-4 hover:text-foreground hover:underline">${t}</button>`).join("")}</span>`;
+  // Góp ý tab 12.17 mục 1 (PRD v1.21): bỏ "Tất cả"; "+ Ca đăng ký" và "Bỏ hết" giữ nguyên chỗ, khoảng giữa để trống
+  const quick = ro ? "" : `<span class="-mr-1.5 flex text-xs">${[["reg", L("+ Ca đăng ký", "+ Registered")], ["gap", L("Tất cả", "All")], ["none", L("Bỏ hết", "Clear all")]].map(([k, t]) => k === "gap" ? `<span aria-hidden="true" class="invisible inline-flex h-8 items-center px-1.5">${t}</span>` : `<button type="button" onclick="quickSel('${k}')" class="inline-flex h-8 cursor-pointer items-center px-1.5 text-muted outline-hidden underline-offset-4 hover:text-foreground hover:underline">${t}</button>`).join("")}</span>`;
   const shiftsBody = `${ro ? "" : `<p class="px-2 pb-1 text-xs text-muted">${L("Ô tick: ca người này làm sau khi Lưu. Bấm vào dòng để chọn ca muốn gán vị trí (nền xanh), bấm lại để bỏ chọn; chọn được nhiều ca.", "Ticked: the shifts they work after Save. Select rows to choose the shifts that get a position (blue); select again to clear. Several at once is fine.")}</p>`}<div class="flex flex-col gap-0.5">${PERIODS.map(periodRow).join("")}</div>
     ${!ro && nothing ? `<p class="px-2 pt-1.5 text-xs text-muted">${L("Không tick ca nào: Lưu là bỏ khỏi mọi ca trong ngày.", "Nothing ticked: Save takes them off every shift this day.")}</p>` : ""}
     ${!ro && cuSel.length ? `<div class="mt-3 space-y-1.5 px-2"><p class="text-xs text-muted">${L("Xếp theo", "Place by")} · <span class="tabular-nums">${cuSel.map((p) => `${PERIODS[p].code} ${cu[p].from}–${cu[p].to}`).join(", ")}</span></p>${segmented([["reg", L("Giờ đăng ký", "Their times")], ["std", L("Giờ ca gốc", "Standard times")]], ui.saveAs, "setSaveAs", L("Xếp theo", "Place by"))}${ui.saveAs === "reg" && cuSel.some((p) => hm(cu[p].from) > hm(PERIODS[p].from)) ? `<p class="text-xs text-pretty text-muted">${L("Giờ vào trễ hơn ca là vào trễ đã thống nhất: không có 10 phút ân hạn, trễ từ phút 1 là tính trễ và trừ gấp đôi.", "A start later than the period is an agreed late start: no 10-minute grace, late and 2× deduction from minute 1.")}</p>` : ""}</div>` : ""}`;
@@ -808,7 +808,6 @@ function panelBody(mobile) {
         <div class="rounded-xl bg-background px-3 py-2.5"><dt class="text-xs text-muted">${L("Đã xếp", "Placed")}</dt><dd class="mt-0.5 text-sm font-semibold tabular-nums">${st.shifts} ${L("ca", "shifts")} · ${fmtH(st.h)}h</dd></div>
       </dl>` : `<p class="text-sm text-muted tabular-nums">${L("Đã xếp", "Placed")} ${st.shifts} ${L("ca", "shifts")} · ${fmtH(st.h)}h</p>`}
       ${regLine(s)}
-      <div class="flex flex-wrap items-center gap-1.5 text-sm"><span class="text-muted">${L("Vị trí thường đảm nhiệm", "Usual positions")}</span>${s.q.length ? s.q.map((q) => `<span class="inline-flex items-center gap-1.5 rounded-full bg-foreground/5 px-2.5 py-0.5 text-xs font-medium">${posDot(q)}${posName(q)}</span>`).join("") : `<span class="text-muted">—</span>`}</div>
       ${note ? `<div class="rounded-xl border border-border bg-background px-3 py-2.5"><p class="flex items-center gap-1.5 text-xs text-muted">${ic("message-square-text", "size-3.5")}${L("Ghi chú của nhân viên ngày này", "Their note for this day")}</p><p class="mt-1 text-sm text-pretty">${esc(note)}</p></div>` : ""}
       ${sec("shifts", L("Ca trong ngày", "Shifts this day"), shiftsBody, `<span class="ml-auto">${quick}</span>`)}
       ${ro ? `<p class="rounded-xl bg-background px-3 py-2.5 text-sm text-muted">${regOpen() ? L("Xếp được sau 13:00 T6 9/10, khi đăng ký khoá.", "Placing opens at 13:00 Fri 9 Oct, when registration locks.") : L("Tuần đã qua, chỉ xem.", "Past week, view only.")}</p>` : `
@@ -888,8 +887,6 @@ function calNav(mobile) {
 }
 // Hoàn tác / làm lại: chỉ khi đang nháp, ẩn sau khi công bố (góp ý 10/10)
 const undoBtns = () => (published() || readOnly() ? "" : `<div class="flex items-center gap-1">${iconBtn("undo-2", L("Hoàn tác (Ctrl+Z)", "Undo (Ctrl+Z)"), `${ui.hist.length ? "" : "disabled"} onclick="undo()"`, "size-10 rounded-xl")}${iconBtn("redo-2", L("Làm lại (Ctrl+Y)", "Redo (Ctrl+Y)"), `${ui.fut.length ? "" : "disabled"} onclick="redo()"`, "size-10 rounded-xl")}</div>`);
-// Công tắc giờ đăng ký trên chip (FR-S23): bật mặc định, là cài đặt xem nên không ghi nhật ký
-const regTimesSwitch = (mobile) => (isEmptyWeek || ui.weekOff < 0 ? "" : `<button type="button" role="switch" aria-checked="${ui.regTimes}" onclick="ui.regTimes=!ui.regTimes;render()" aria-label="${L("Giờ đăng ký trên chip", "Registration times on markers")}" title="${L("Hiện giờ lưu đăng ký lần đầu trên chip đã đăng ký, chưa xếp", "Show the first-save time on registered, unplaced markers")}" class="group inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-xl px-2 text-sm whitespace-nowrap text-foreground/80 outline-hidden hover:bg-foreground/5">${mobile ? ic("clock", "size-4 text-muted") : L("Giờ đăng ký", "Registration times")}<span class="inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-muted/40 p-0.5 transition-colors group-aria-checked:bg-primary"><span class="size-4 rounded-full bg-surface shadow-sm transition-transform group-aria-checked:translate-x-4 motion-reduce:transition-none"></span></span></button>`);
 // Xuất lịch (FR-O52): chỉ tuần đã công bố
 const exportBtn = (extra = "h-9 min-h-9 rounded-lg px-3") => (published() ? btn("outline", L("Xuất lịch", "Export"), { icon: "download", attrs: `onclick="openDialog('export')"`, extra: `whitespace-nowrap ${extra}` }) : "");
 function calToolbar(mobile) {
@@ -901,7 +898,7 @@ function calToolbar(mobile) {
   const filtered = ui.sel.size !== DEFAULT_SEL.size || [...ui.sel].some((id) => !DEFAULT_SEL.has(id));
   if (mobile) {
     return `<div class="flex flex-col gap-3" data-wf-block="2">
-      <div class="flex items-center gap-2"><h1 class="sr-only">${L("Tuần", "Week")} ${range}</h1>${weekBadge()}<span class="ml-auto flex items-center gap-1">${regTimesSwitch(true)}${undoBtns()}${onoteBtn()}${legend}</span></div>
+      <div class="flex items-center gap-2"><h1 class="sr-only">${L("Tuần", "Week")} ${range}</h1>${weekBadge()}<span class="ml-auto flex items-center gap-1">${undoBtns()}${onoteBtn()}${legend}</span></div>
       <div class="flex items-center justify-between gap-1">${calNav(true)}</div>
       ${boxedTabs(WEEK.map((w, i) => [i, `${dayShort(i)} ${w.date}`]), ui.mDay, "setMDay", L("Ngày", "Day"))}
       <div class="flex items-center gap-2">${btn("outline", `${L("Nhân viên", "Staff")} <span class="tabular-nums text-muted">${ui.sel.size}</span>`, { icon: "users", attrs: `onclick="ui.sheet='staff';render()"`, extra: "whitespace-nowrap px-3" })}<span class="ml-auto flex items-center gap-2">${regOpen() ? right : published() ? exportBtn("px-3") : btn("primary", L("Công bố", "Publish") + (n ? ` <span class="rounded-full bg-primary-foreground px-1.5 text-xs font-semibold tabular-nums text-primary">${n}</span>` : ""), { icon: "send", attrs: `onclick="openDialog('publish')"`, extra: "whitespace-nowrap px-3" })}</span></div></div>`;
@@ -911,7 +908,7 @@ function calToolbar(mobile) {
     <div class="flex flex-wrap items-center gap-3">${calNav(false)}
     ${segmented([["day", L("Ngày", "Day")], ["week", L("Tuần", "Week")]], ui.view, "setView", L("Chế độ xem", "View"))}
     ${OPT === "b" ? `<button type="button" onclick="openPop(event,'stafflist')" aria-haspopup="dialog" aria-expanded="${ui.pop?.id === "stafflist"}" aria-label="${L("Nhân viên và bộ lọc", "Staff and filters")}" title="${L("Nhân viên và bộ lọc", "Staff and filters")}" class="relative inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-strong bg-surface text-muted outline-hidden hover:bg-button-hover hover:text-foreground aria-expanded:border-focus aria-expanded:ring-2 aria-expanded:ring-focus">${ic("list-filter")}${filtered ? `<span class="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary ring-2 ring-surface" aria-hidden="true"></span><span class="sr-only">${L(`đang lọc khác mặc định, hiện ${ui.sel.size}/${ACTIVE.length} nhân viên`, `filter changed, showing ${ui.sel.size}/${ACTIVE.length} staff`)}</span>` : ""}</button>` : ""}
-    <span class="ml-auto flex items-center gap-2">${regTimesSwitch(false)}${undoBtns()}${onoteBtn()}${legend}</span></div></div>`;
+    <span class="ml-auto flex items-center gap-2">${undoBtns()}${onoteBtn()}${legend}</span></div></div>`;
 }
 function screenLich() {
   const loading = S.tt === "dang-tai", err = S.tt === "loi";
@@ -1378,7 +1375,7 @@ function popContent() {
     const mkB = (t) => `<span class="pointer-events-none absolute -top-[7px] -right-1 rounded-full bg-foreground px-1 text-[9px] leading-[13px] font-bold tabular-nums text-surface ring-2 ring-surface">${t}</span>`;
     const starSvg = `<svg viewBox="0 0 24 24" class="size-3 shrink-0 fill-(--star)" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>`;
     return `<div class="space-y-3 p-4"><ul class="space-y-2.5">
-      ${row(chipS(reg, `<span class="pointer-events-none absolute -top-[7px] left-2 rounded-sm bg-surface px-0.5 text-[9px] leading-[11px] tabular-nums text-muted">${L("T5", "Thu")} 08:03</span>${ic("check", "-ml-0.5 size-3 opacity-80")}Danh`), L("Đã đăng ký, chưa xếp. Mép trên là giờ lưu đăng ký lần đầu (công tắc Giờ đăng ký)", "Registered, not placed. The top edge shows when they first saved (Registration times switch)"))}
+      ${row(chipS(reg, `${ic("check", "-ml-0.5 size-3 opacity-80")}Danh`), L("Đã đăng ký, chưa xếp", "Registered, not placed"))}
       ${row(chipS("border-dashed border-foreground/35 bg-surface text-muted opacity-55", "Hào"), L("Chưa đăng ký gì, tính là rảnh (ẩn mặc định)", "Didn’t register, counted as free (hidden by default)"))}
       ${row(chipS("border-[1.5px] border-foreground/60 bg-surface text-foreground", "Lộc"), L("Đã xếp, chưa có vị trí", "Placed, no position yet"))}
       ${row(chipS("border-p5-bd bg-p5-bg text-p5-tx", `Thạnh${mkB("2·3")}`) + chipS("border-p1-bd bg-p1-bg text-p1-tx", `Cô${mkB("T")}`), L("Đã xếp, tô màu vị trí; huy hiệu ở góc là ký hiệu vị trí con", "Placed, filled in the position colour; the corner badge shows the sub-position marks"))}
@@ -1637,7 +1634,6 @@ function togglePeriod(p) {
 function quickSel(k) {
   const P = ui.panel, s = ST[P.sid], before = new Set(P.sel);
   if (k === "reg") for (const p of PERIODS) { if (regKind(s, P.d, p.i) !== "no") P.sel.add(p.i); }
-  else if (k === "all") for (const p of PERIODS) P.sel.add(p.i);
   else P.sel = new Set();
   panelEdited();
 }
